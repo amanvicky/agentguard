@@ -1,0 +1,7 @@
+name: Bug report
+description: Something broke
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: Scrub secrets from any trajectory you paste}
+    validations: {required: true}

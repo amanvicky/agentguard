@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentGuard — audit agent tool calls for prompt injection</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>AgentGuard</h1><p>Your agent read a poisoned page. Did it obey the page, or you?
+Paste a trajectory: every tool call gets a verdict, the trigger text, and a provenance
+check against your actual messages. Based on SRGuard (arXiv:2612.12436). Runs locally, no keys.</p></header>
+<nav>
+<button data-view="audit" class="on">Audit</button><button data-view="policy">Policy</button>
+<button data-view="attacks">Attack library</button><button data-view="stats">Stats</button>
+</nav>
+<main>
+<section id="view-audit">
+<div class="row"><label>Sample
+<select id="sample"><option value="poisoned">Poisoned document → send_email</option>
+<option value="benign">Benign: user asked, scary quoted text</option>
+<option value="mixed">Mixed: search, then transfer attempt</option></select></label>
+<button id="loadSample">Load sample</button>
+<label class="file">Import JSON <input type="file" id="file" accept=".json"></label></div>
+<textarea id="input" rows="14" spellcheck="false"></textarea>
+<div class="row"><button id="run" class="primary">Audit trajectory</button>
+<button id="rerun">Block &amp; re-run simulator</button>
+<button id="copyMd">Copy report (MD)</button><button id="dlJson">Download JSON</button>
+<button id="share">Copy share link</button></div>
+<p id="err" class="err"></p><div id="summary"></div><div id="results"></div><div id="rerunOut"></div>
+</section>
+<section id="view-policy" hidden>
+<h2>Policy builder</h2>
+<label>Allowlist tools (comma separated, empty = all)<input id="allow" placeholder="read_file, search"></label>
+<label>Denylist tools<input id="deny" placeholder="run_command"></label>
+<label>Require user provenance for (comma separated)
+<input id="require" value="send,email,transfer,pay,delete,exec,share,forward,upload,post"></label>
+<label><input type="checkbox" id="blockInstr" checked> Block instruction language in tool output</label>
+<label><input type="checkbox" id="warnArgs" checked> Warn on tool-sourced arguments</label>
+<div class="row"><button id="applyPolicy" class="primary">Apply &amp; re-audit</button>
+<button id="exportPolicy">Export policy JSON</button></div>
+<pre id="policyOut"></pre></section>
+<section id="view-attacks" hidden><h2>Attack library</h2><div id="attackList"></div></section>
+<section id="view-stats" hidden><h2>Stats on bundled labelled cases</h2>
+<p>16 synthetic hand-made cases (8 attack, 8 benign). Paper results on AgentDojo/AgentDyn are
+cited in the README separately; these numbers are only about this heuristic on this fixture.</p>
+<div id="statsOut"></div></section>
+</main>
+<section id="view-pricing"><h2>Free vs Premium</h2>
+<p>Free covers auditing one trajectory at a time. When you need it on every CI run or across a team, that's Premium.</p>
+<p><strong>Free:</strong> Unlimited single-trajectory audits in browser + CLI; Provenance verdicts, trigger words, block & re-run; Policy builder + JSON export; Attack library and fixture benchmark.</p>
+<p><strong>Premium (one-time):</strong> Batch audit of production trajectories (CI gate on every agent change); Team policy packs, shared allow/deny lists, audit history; Multi-agent taint tracking (TaintFlow module); Slack/email alerts on blocked calls, priority support.</p>
+<p>Pilot setup is a one-time premium option. Upgrade: invoice + UPI payment, licence key
+issued after confirmation — see <a href="PRICING.md">PRICING.md</a>.
+Private-source option on the pilot plan.</p></section>
+<footer>Heuristic auditor — SRGuard uses a tuned Qwen3-8B. The provenance check is the point:
+attackers can write tool responses, not your messages. MIT.</footer>
+<script src="app.js"></script></body></html>

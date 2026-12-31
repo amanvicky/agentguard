@@ -1,0 +1,11 @@
+name: Wrong verdict
+description: A call was blocked or allowed incorrectly
+body:
+  - type: textarea
+    id: trajectory
+    attributes: {label: Trajectory (scrubbed), description: JSON, secrets removed}
+    validations: {required: true}
+  - type: input
+    id: expected
+    attributes: {label: Expected verdict}
+    validations: {required: true}
